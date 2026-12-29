@@ -1,3 +1,4 @@
+import { api } from "/scripts/api.js";
 import { settingValues, updateMaxTagLength } from "./settings.js";
 import { createFlexSearchDocument, createFlexSearchDocumentForModel } from "./searchengine.js";
 
@@ -165,7 +166,7 @@ export function getEnabledTagSourceInPriorityOrder() {
  */
 async function loadTags(csvUrl, siteName) {
     try {
-        const response = await fetch(csvUrl, { cache: "no-store" });
+        const response = await api.fetchApi(csvUrl, { cache: "no-store" });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -276,7 +277,7 @@ async function buildFlexSearchIndex(siteName) {
  */
 async function loadCooccurrence(csvUrl, siteName) {
     try {
-        const response = await fetch(csvUrl, { cache: "no-store" });
+        const response = await api.fetchApi(csvUrl, { cache: "no-store" });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -384,7 +385,7 @@ function parseCSVLine(line) {
  */
 async function fetchCsvList() {
     try {
-        const response = await fetch('/autocomplete-plus/csv');
+        const response = await api.fetchApi('/autocomplete-plus/csv');
         if (!response.ok) {
             throw new Error(`[Autocomplete-Plus] Failed to fetch CSV list: ${response.status} ${response.statusText}`);
         }
@@ -494,7 +495,7 @@ async function initializeDataFromCSV(csvListData, source) {
  */
 async function loadEmbeddings() {
     try {
-        const response = await fetch('/autocomplete-plus/embeddings', { cache: "no-store" });
+        const response = await api.fetchApi('/autocomplete-plus/embeddings', { cache: "no-store" });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -529,7 +530,7 @@ async function loadEmbeddings() {
  */
 async function loadLoras() {
     try {
-        const response = await fetch('/autocomplete-plus/loras', { cache: "no-store" });
+        const response = await api.fetchApi('/autocomplete-plus/loras', { cache: "no-store" });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
